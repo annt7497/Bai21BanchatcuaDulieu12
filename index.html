@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>[IT5-Lesson2.1] Bản chất của Dữ liệu</title>
+    <!-- Tải Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Thiết lập cấu hình Tailwind và Font Times New Roman -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        // Đặt Times New Roman làm font chính
+                        sans: ['"Times New Roman"', 'Times', 'serif'],
+                    },
+                    colors: {
+                        'primary': '#059669', // Emerald 600
+                        'secondary': '#3B82F6', // Blue 500
+                        'background': '#F9FAFB', // Gray 50
+                        'step-color': '#EF4444', // Red 500 for step numbers
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        /* Đảm bảo Times New Roman được áp dụng cho toàn bộ body */
+        body {
+            font-family: "Times New Roman", Times, serif;
+        }
+        /* Custom styles for the binary grid (kept for future use or consistency) */
+        .grid-cell {
+            width: 100%;
+            height: 100%;
+            padding-top: 100%; 
+            cursor: pointer;
+            transition: background-color 0.15s ease;
+            border: 1px solid #E5E7EB;
+        }
+        .bit-0 {
+            background-color: white;
+        }
+        .bit-1 {
+            background-color: black;
+        }
+        /* Style cho nút Tab đang hoạt động */
+        .tab-button.active {
+            border-bottom-color: #059669; /* primary color */
+            color: #059669;
+        }
+    </style>
+</head>
+<body class="bg-background min-h-screen p-4 sm:p-8 font-sans">
+
+    <div id="app" class="max-w-4xl mx-auto bg-white shadow-2xl rounded-xl overflow-hidden transform transition-all duration-500 hover:shadow-3xl">
+        <!-- Header -->
+        <header class="p-6 sm:p-8 bg-primary text-white">
+            <p class="text-sm opacity-90 mb-1">Môn Tin học | Chương [IT5-Unit 2] Dòng chảy Dữ liệu và Dấu chân số</p>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight flex items-center">
+                <span class="mr-3">💾</span> [IT5-Lesson2.1] Bản chất của Dữ liệu
+            </h1>
+            <div class="mt-2 text-sm opacity-90">
+                Lớp 5, Vinschool Grand Park | GV: Nguyễn Thị Ân
+            </div>
+        </header>
+
+        <!-- Tabs Navigation -->
+        <nav class="border-b border-gray-200">
+            <div class="flex">
+                <button id="tab-1-btn" class="tab-button px-4 py-3 sm:px-6 text-sm sm:text-base font-bold text-center border-b-2 transition-colors duration-300 hover:bg-gray-50" data-tab="tab-1">
+                    Tiết 1: Bit & Hệ nhị phân
+                </button>
+                <button id="tab-2-btn" class="tab-button px-4 py-3 sm:px-6 text-sm sm:text-base font-bold text-center border-b-2 transition-colors duration-300 hover:bg-gray-50" data-tab="tab-2">
+                    Tiết 2: Biểu diễn văn bản và hình ảnh trong máy tính
+                </button>
+            </div>
+        </nav>
+
+        <!-- Main Content Area -->
+        <main class="p-4 sm:p-8">
+            <!-- Tab 1 Content: Concepts (Tiết 1) -->
+            <div id="tab-1" class="tab-content" style="display: none;">
+                <h2 class="text-xl sm:text-2xl font-bold text-gray-800 mb-4 border-l-4 border-primary pl-3 flex items-center">
+                    <span class="mr-2">💡</span> Tiết 1: Bit và Hệ nhị phân (Binary)
+                </h2>
+                
+                <!-- Learning Objectives -->
+                <div class="mb-6 p-4 rounded-lg bg-primary/10 border-l-4 border-primary shadow-lg">
+                    <p class="font-bold text-primary-800 mb-1 flex items-center">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        Mục tiêu bài học (MTB 2.1.a)
+                    </p>
+                    <p class="text-sm text-gray-700">
+                        Mô tả được cách máy tính dùng các con số 0 và 1 để lưu trữ và biễu diễn thông tin.
+                    </p>
+                </div>
+                
+                <!-- Hoạt động 2: Khái niệm Bit -->
+                <div class="mb-8 p-4 rounded-xl border border-gray-200 shadow-md">
+                    <h3 class="text-lg font-bold text-gray-700 mb-3 flex items-center border-b pb-2">
+                        <span class="mr-2 text-primary">⚙️</span> Hoạt động 2: Khái niệm Bit (Binary Digit)
+                    </h3>
+                    <p class="text-gray-600 mb-4">
+                        💡 Mọi thứ trong máy tính – như chữ, hình, hay tiếng – đều được biến thành dãy số gồm 0 và 1 để máy tính hiểu và lưu trữ.
+                        Cách ghi bằng 0 và 1 này được gọi là hệ nhị phân.
+                    </p>
+                    <div class="p-4 bg-gray-50 rounded-lg shadow-inner border border-gray-300">
+                        <p class="font-bold text-xl text-primary mb-2 flex items-center">
+                            <span class="mr-2">🔌</span> Định nghĩa Bit
+                        </p>
+                        <p class="text-base text-gray-700">
+                            <span class="font-extrabold text-primary">Bit</span> là "con số" nhỏ nhất mà máy tính dùng để lưu thông tin.
+                            Mỗi bit chỉ có thể là 0 hoặc 1, giống như công tắc điện tử:
+                        </p>
+                        <ul class="ml-4 mt-2 text-base font-semibold text-gray-800 space-y-1">
+                            <li><span class="text-green-500 text-xl mr-2">🟢</span> <strong>1:</strong> Tương đương với trạng thái Bật (On) hoặc Đúng (True).</li>
+                            <li><span class="text-red-500 text-xl mr-2">🔴</span> <strong>0:</strong> Tương đương với trạng thái Tắt (Off) hoặc Sai (False).</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Hoạt động 3: Khám phá Mã nhị phân -->
+                
+                <div class="mb-8 p-4 rounded-xl border border-gray-200 shadow-md">
+                    <h3 class="text-lg font-bold text-gray-700 mb-3 flex items-center border-b pb-2">
+                        <span class="mr-2 text-primary">❓</span> Hoạt động 3: Tại sao lại dùng 0 và 1?
+                    </h3>
+                    <!-- Em hãy xem video sau -->
+                    <div class="mt-6 pt-4 border-t border-gray-200 mb-6">
+                        <h4 class="text-base font-bold text-gray-700 mb-3 border-l-4 border-secondary pl-2 flex items-center">
+                            <span class="mr-2 text-secondary">🎬</span> Em hãy xem video sau
+                        </h4>
+                        <div class="relative overflow-hidden w-full rounded-lg shadow-xl hover:shadow-2xl transition-shadow duration-300" style="padding-top: 56.25%"> 
+                            <!-- 16:9 Aspect Ratio (9/16 * 100 = 56.25%) -->
+                            <iframe 
+                                class="absolute top-0 left-0 w-full h-full"
+                                src="https://www.youtube.com/embed/xJxfb8oIwcA" 
+                                title="YouTube video player" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
+                    <!-- Khoảng cách 1 dòng đã được thêm ở div chứa video (mb-6) -->
+                    <div class="p-4 bg-yellow-50 rounded-lg shadow-lg border-l-4 border-yellow-500">
+                        <p class="font-bold text-yellow-800 mb-2 flex items-center">
+                            <span class="mr-2">🗣️</span> Câu hỏi thảo luận:
+                        </p>
+                        <ul class="list-decimal ml-5 mt-2 space-y-2 text-base text-gray-700">
+                            <li>Theo em, tại sao người ta lại dùng số 1 và 0 để biểu diễn hai trạng thái đó?</li>
+                            <li>Nếu chỉ có hai trạng thái bật/tắt, em nghĩ máy tính có thể hiểu được nhiều loại thông tin phức tạp như hình ảnh hay âm thanh không? Vì sao?</li>
+                        </ul>
+                    </div>
+                    <p class="text-base text-gray-700 italic mt-3 p-2 bg-green-50 rounded-md border border-green-200">
+                        <span class="font-extrabold text-primary flex items-center">✅ Kết luận:</span> Máy tính có thể biểu diễn mọi loại dữ liệu bằng cách sử dụng các tổ hợp 0 và 1 đủ dài. Quá trình đó gọi là **Số hóa dữ liệu (Digitalization)**.
+                    </p>
+                </div>
+                
+                
+            </div>
+
+            <!-- Tab 2 Content: New Structure (Tiết 2) -->
+            <div id="tab-2" class="tab-content" style="display: none;">
+                <h2 class="text-xl sm:text-2xl font-bold text-gray-800 mb-4 border-l-4 border-secondary pl-3 flex items-center">
+                    <span class="mr-2">💻</span> Tiết 2: Cách biểu diễn văn bản và hình ảnh bằng mã nhị phân
+                </h2>
+                
+                <!-- Learning Objectives -->
+                <div class="mb-6 p-4 rounded-lg bg-secondary/10 border-l-4 border-secondary shadow-lg">
+                    <p class="font-bold text-secondary-800 mb-1 flex items-center">
+                        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+                        Mục tiêu bài học (MTB 2.1.a)
+                    </p>
+                    <p class="text-base text-gray-700">
+                        Giải thích được nguyên lý máy tính biểu diễn dữ liệu và thực hành khám phá công cụ mã hóa nhị phân.
+                    </p>
+                </div>
+
+                <!-- Hoạt động 1: Tìm hiểu cách máy tính biểu diễn văn bản và hình ảnh -->
+                <div class="mb-8 p-4 rounded-xl border border-gray-200 shadow-md">
+                    <h3 class="text-xl font-bold text-secondary-800 mb-4 flex items-center border-b pb-2">
+                        <span class="mr-2 text-secondary">🔍</span> Hoạt động 1: Tìm hiểu cách máy tính biểu diễn văn bản và hình ảnh
+                    </h3>
+
+                    <!-- Video Instruction -->
+                    <div class="mt-4 pt-4 border-t border-gray-200 mb-6">
+                        <h4 class="text-base font-bold text-gray-700 mb-3 border-l-4 border-secondary pl-2 flex items-center">
+                            <span class="mr-2 text-secondary">📝</span> Em hãy xem video và ghi chú:
+                        </h4>
+                        <p class="text-sm text-gray-600 mb-3">
+                            Học sinh xem video và hoàn thành sơ đồ về cách máy tính biểu diễn văn bản, hình ảnh, và âm thanh.
+                        </p>
+                        <div class="relative overflow-hidden w-full rounded-lg shadow-xl mb-6 hover:shadow-2xl transition-shadow duration-300" style="padding-top: 56.25%"> 
+                            <!-- 16:9 Aspect Ratio -->
+                            <iframe 
+                                class="absolute top-0 left-0 w-full h-full"
+                                src="https://www.youtube.com/embed/RF5T02qdT4w" 
+                                title="Video: Máy tính biểu diễn dữ liệu như thế nào?" 
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                    </div>
+
+                    <!-- Quy trình Văn bản -->
+                    <div class="p-4 bg-purple-50 rounded-lg shadow-md border border-purple-300 mb-6">
+                        <p class="font-bold text-lg text-purple-800 mb-3 flex items-center">
+                            <span class="mr-2 text-2xl">📄</span> Quy trình máy tính biểu diễn và lưu trữ **Văn bản**
+                        </p>
+                        <div class="bg-white p-4 rounded-md border border-purple-200 text-gray-800 font-medium space-y-3">
+                            <div class="flex items-start">
+                                <span class="flex-shrink-0 w-6 h-6 rounded-full bg-step-color text-white flex items-center justify-center text-xs font-extrabold mr-3 mt-1">1</span>
+                                <p><span class="text-2xl mr-2">🔤</span> Xuất phát từ <strong>Ký tự</strong> (Chữ cái, số, ký hiệu,...)</p>
+                            </div>
+                            <div class="flex items-start ml-9">
+                                <span class="text-purple-500 text-xl mr-3"></span>
+                                <p><span class="text-2xl mr-2">📜</span> Máy tính tra cứu trong <strong>Bảng Mã</strong> (ví dụ: ASCII/Unicode)</p>
+                            </div>
+                            <div class="flex items-start ml-9">
+                                <span class="text-purple-500 text-xl mr-3"></span>
+                                <p><span class="text-2xl mr-2">🔟</span> Gán cho ký tự một <strong>Số Thập Phân Duy Nhất</strong> (Mã code)</p>
+                            </div>
+                            <div class="flex items-start ml-9">
+                                <span class="text-purple-500 text-xl mr-3"></span>
+                                <p><span class="text-2xl mr-2">0️⃣1️⃣</span> Chuyển số thập phân thành <strong>Mã Nhị Phân</strong> (Bit: dãy 0 và 1)</p>
+                            </div>
+                             <div class="flex items-start ml-9">
+                                <span class="text-purple-500 text-xl mr-3"></span>
+                                <p><span class="text-2xl mr-2">💾</span> <strong>Lưu trữ</strong> dãy bit này vào bộ nhớ.</p>
+                            </div>
+                        </div>
+                        <p class="mt-3 text-sm font-semibold text-purple-700 italic">Ví dụ: Ký tự 'A' → Mã ASCII (65) → Mã nhị phân (01000001)</p>
+                    </div>
+
+                    <!-- Quy trình Hình ảnh -->
+                    <div class="p-4 bg-teal-50 rounded-lg shadow-md border border-teal-300 mb-6">
+                        <p class="font-bold text-lg text-teal-800 mb-3 flex items-center">
+                            <span class="mr-2 text-2xl">🖼️</span> Quy trình máy tính biểu diễn và lưu trữ **Hình ảnh**
+                        </p>
+                         <div class="bg-white p-4 rounded-md border border-teal-200 text-gray-800 font-medium space-y-3">
+                            <div class="flex items-start">
+                                <span class="flex-shrink-0 w-6 h-6 rounded-full bg-step-color text-white flex items-center justify-center text-xs font-extrabold mr-3 mt-1">1</span>
+                                <p><span class="text-2xl mr-2">📷</span> Xuất phát từ <strong>Hình ảnh</strong> (Image)</p>
+                            </div>
+                            <div class="flex items-start ml-9">
+                                <span class="text-teal-500 text-xl mr-3"></span>
+                                <p><span class="text-2xl mr-2">🔳</span> Được chia thành các chấm nhỏ gọi là **Pixel** (Điểm ảnh)</p>
+                            </div>
+                            <div class="flex items-start ml-9">
+                                <span class="text-teal-500 text-xl mr-3"></span>
+                                <p><span class="text-2xl mr-2">🎨</span> Mỗi Pixel được gán một **Mã Màu** (Giá trị Thập Phân)</p>
+                            </div>
+                            <div class="flex items-start ml-9">
+                                <span class="text-teal-500 text-xl mr-3"></span>
+                                <p><span class="text-2xl mr-2">0️⃣1️⃣</span> Mã màu được chuyển thành **Mã Nhị Phân** (Bit: dãy 0 và 1)</p>
+                            </div>
+                             <div class="flex items-start ml-9">
+                                <span class="text-teal-500 text-xl mr-3"></span>
+                                <p><span class="text-2xl mr-2">💾</span> <strong>Lưu trữ</strong> dãy bit này vào bộ nhớ.</p>
+                            </div>
+                        </div>
+                        <p class="mt-3 text-sm font-semibold text-teal-700 italic">Ví dụ: Pixel → Mã màu (Thập phân) → Mã nhị phân (Bit)</p>
+                    </div>
+                    
+                    <!-- Quy trình Âm thanh (Mới được thêm) -->
+                    <div class="p-4 bg-orange-50 rounded-lg shadow-md border border-orange-300">
+                        <p class="font-bold text-lg text-orange-800 mb-3 flex items-center">
+                            <span class="mr-2 text-2xl">🔊</span> Quy trình máy tính biểu diễn và lưu trữ **Âm thanh**
+                        </p>
+                         <div class="bg-white p-4 rounded-md border border-orange-200 text-gray-800 font-medium space-y-3">
+                            <div class="flex items-start">
+                                <span class="flex-shrink-0 w-6 h-6 rounded-full bg-step-color text-white flex items-center justify-center text-xs font-extrabold mr-3 mt-1">1</span>
+                                <p><span class="text-2xl mr-2">🎶</span> Xuất phát từ <strong>Âm thanh</strong> (Sóng âm)</p>
+                            </div>
+                            <div class="flex items-start ml-9">
+                                <span class="text-orange-500 text-xl mr-3"></span>
+                                <p><span class="text-2xl mr-2">⏱️</span> Lấy mẫu (Sample) cường độ sóng âm tại các **Khoảng thời gian** rất nhỏ</p>
+                            </div>
+                            <div class="flex items-start ml-9">
+                                <span class="text-orange-500 text-xl mr-3"></span>
+                                <p><span class="text-2xl mr-2">📈</span> Gán mỗi mẫu một <strong>Giá trị số</strong> (Thập phân)</p>
+                            </div>
+                            <div class="flex items-start ml-9">
+                                <span class="text-orange-500 text-xl mr-3"></span>
+                                <p><span class="text-2xl mr-2">0️⃣1️⃣</span> Giá trị số được chuyển thành **Mã Nhị Phân** (Bit: dãy 0 và 1)</p>
+                            </div>
+                             <div class="flex items-start ml-9">
+                                <span class="text-orange-500 text-xl mr-3"></span>
+                                <p><span class="text-2xl mr-2">💾</span> <strong>Lưu trữ</strong> dãy bit này vào bộ nhớ.</p>
+                            </div>
+                        </div>
+                        <p class="mt-3 text-sm font-semibold text-orange-700 italic">Ví dụ: Sóng âm → Mẫu (Thập phân) → Mã nhị phân (Bit)</p>
+                    </div>
+                </div>
+
+                <!-- Hoạt động 2: Khám phá công cụ chuyển văn bản thành mã nhị phân -->
+                <div class="mb-8 mt-8 pt-6 border-t border-gray-200 p-4 rounded-xl border shadow-md bg-gray-50">
+                    <h3 class="text-xl font-bold text-secondary-800 mb-4 flex items-center">
+                        <span class="mr-2 text-secondary">⌨️</span> Hoạt động 2: Khám phá công cụ chuyển văn bản thành mã nhị phân
+                    </h3>
+                    <p class="text-gray-700 mb-4 text-base">
+                        Sử dụng công cụ dưới đây để nhập tên em hoặc một từ ngắn, sau đó quan sát mã nhị phân mà máy tính sử dụng để lưu trữ văn bản đó.
+                    </p>
+
+                    <div class="p-6 bg-white rounded-xl shadow-lg border border-gray-300">
+                        <label for="text-input" class="block text-base font-bold text-gray-700 mb-2">
+                            <span class="mr-2 text-primary">✍️</span> Nhập Văn bản (Tối đa 10 ký tự, chỉ chữ cái Latin)
+                        </label>
+                        <input type="text" id="text-input" 
+                                maxlength="10" 
+                                placeholder="Ví dụ: Vinschool"
+                                class="w-full p-3 border border-gray-400 rounded-lg focus:ring-secondary focus:border-secondary transition-shadow shadow-md text-lg font-semibold uppercase">
+                        
+                        <div class="mt-6">
+                            <p class="font-bold text-xl text-primary mb-3 flex items-center border-b pb-2">
+                                <span class="mr-2">🔢</span> Kết quả Mã ASCII và Bit (8-bit/byte)
+                            </p>
+                            <div id="binary-result" class="p-4 bg-gray-100 border border-primary-300 rounded-lg break-all font-mono text-base shadow-inner min-h-[80px] space-y-2">
+                                <p class="text-gray-500 italic">Mã nhị phân sẽ xuất hiện ở đây...</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Câu hỏi Suy ngẫm -->
+                <div class="mt-8 pt-6 border-t border-gray-200">
+                    <h3 class="text-xl font-bold text-gray-800 mb-3 flex items-center">
+                        <span class="mr-2">💭</span> Câu hỏi Suy ngẫm
+                    </h3>
+                    <div class="bg-yellow-100 border-l-4 border-yellow-500 text-yellow-800 p-4 rounded-md shadow-lg">
+                        <p class="font-bold mb-2 text-base">Câu hỏi:</p>
+                        <p class="text-base">
+                            💬 Em có ngạc nhiên khi thấy chỉ cần 8 bit (8 số 0 và 1) đã đủ để mã hóa một chữ cái không? Hãy chia sẻ suy nghĩ của em về cách máy tính sử dụng hệ nhị phân.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+        </main>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabButtons = document.querySelectorAll('.tab-button');
+            const tabContents = document.querySelectorAll('.tab-content');
+            const textInput = document.getElementById('text-input');
+            const binaryResult = document.getElementById('binary-result');
+            
+            // --- Tab Switching Logic ---
+            const switchTab = (tabId) => {
+                tabContents.forEach(content => {
+                    content.style.display = 'none';
+                });
+
+                tabButtons.forEach(button => {
+                    button.classList.remove('active', 'text-primary', 'border-primary');
+                    button.classList.add('text-gray-500', 'hover:text-gray-700', 'border-transparent');
+                });
+
+                const activeContent = document.getElementById(tabId);
+                if (activeContent) {
+                    activeContent.style.display = 'block';
+                }
+
+                const activeButton = document.querySelector(`[data-tab="${tabId}"]`);
+                if (activeButton) {
+                    activeButton.classList.add('active', 'text-primary', 'border-primary');
+                    activeButton.classList.remove('text-gray-500', 'hover:text-gray-700', 'border-transparent');
+                }
+            };
+
+            tabButtons.forEach(button => {
+                button.addEventListener('click', (event) => {
+                    const tabId = event.currentTarget.getAttribute('data-tab');
+                    switchTab(tabId);
+                });
+            });
+
+            // Default to showing the second tab (Tiết 2)
+            switchTab('tab-2');
+
+            // --- Hoạt động 2: Text to Binary Converter Logic ---
+            
+            // Function to convert a single character to an 8-bit binary string
+            const charTo8BitBinary = (char) => {
+                const asciiCode = char.charCodeAt(0);
+                // Convert to binary string, then pad with leading zeros to ensure 8 bits
+                return asciiCode.toString(2).padStart(8, '0');
+            };
+
+            // Function to handle input change and display results
+            const handleTextChange = () => {
+                let text = textInput.value.toUpperCase().trim();
+                
+                // Remove non-alphanumeric characters for simplicity in this demo (ASCII focus)
+                text = text.replace(/[^A-Z0-9\s]/g, '');
+
+                if (text.length === 0) {
+                    binaryResult.innerHTML = '<p class="text-gray-500 italic">Mã nhị phân sẽ xuất hiện ở đây...</p>';
+                    return;
+                }
+
+                let outputHTML = '';
+                
+                for (let i = 0; i < text.length; i++) {
+                    const char = text[i];
+                    
+                    if (char === ' ') {
+                         // Handle space separately (ASCII 32 -> 00100000)
+                        outputHTML += `
+                            <div class="flex flex-wrap items-baseline border-b border-dashed pb-1">
+                                <span class="font-extrabold w-12 text-center text-red-500 text-xl">_</span> 
+                                <span class="text-sm font-semibold text-gray-500 mr-3">(Space)</span>
+                                <span class="font-mono text-primary text-base sm:text-lg">00100000</span>
+                            </div>
+                        `;
+                    } else {
+                        const binary = charTo8BitBinary(char);
+                        outputHTML += `
+                            <div class="flex flex-wrap items-baseline border-b border-dashed pb-1">
+                                <span class="font-extrabold w-12 text-center text-secondary text-xl">${char}</span> 
+                                <span class="text-sm font-semibold text-gray-500 mr-3">($8\text{ bits}$)</span>
+                                <span class="font-mono text-primary text-base sm:text-lg">${binary}</span>
+                            </div>
+                        `;
+                    }
+                }
+                binaryResult.innerHTML = outputHTML;
+            };
+
+            // Add event listener for input changes
+            textInput.addEventListener('input', handleTextChange);
+
+        });
+    </script>
+</body>
+</html>
